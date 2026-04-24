@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Anitha spendapp";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome To My Spending List</h1>
+    <a asp-controller="Home" asp-action="Expences" class="btn btn-primary">overview</a>
+    <a asp-controller="Home" asp-action="CreateEditExpences" class="btn btn-secondary">create new</a>
+</div>
+
+@{
+    // Render the shared expenses partial with the in-memory list from the controller
+    var model = ViewData.Model as IEnumerable<spendapp.Models.Expence> ?? new List<spendapp.Models.Expence>();
+}
+
+@await Html.PartialAsync("_ExpencesList", model)
+
+</div>
